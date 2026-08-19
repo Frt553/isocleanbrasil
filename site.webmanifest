@@ -1,0 +1,14 @@
+{
+  "name": "IsoClean Brasil - Piso Epóxi Industrial e Isopainel",
+  "short_name": "IsoClean Brasil",
+  "description": "Piso epóxi industrial, isopainel para câmaras frigoríficas e salas limpas e ambientes controlados em todo o Brasil.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#102d3a",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "scope": "/",
+  "categories": ["business"]
+}

@@ -1,0 +1,10 @@
+# Arquivos brutos recebidos do cliente; as cópias organizadas estão em assets/images
+WhatsApp Image *.jpeg
+
+# Material de referência que não faz parte do site publicado
+Apresentacao_Piso_Clean_Ambientes_Controlados.docx
+
+# Arquivos locais do sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
