@@ -33,7 +33,7 @@
   const initMobileMenu = () => {
     const menuToggle = $('.menu-toggle');
     const navMobile = $('.nav-mobile');
-    
+
     if (!menuToggle || !navMobile) return;
 
 const toggleMenu = () => {
@@ -70,14 +70,14 @@ const toggleMenu = () => {
   // FAQ Accordion
   const initFaq = () => {
     const faqItems = $$('.faq-item');
-    
+
     faqItems.forEach(item => {
       const question = item.querySelector('.faq-question');
       if (!question) return;
 
       on(question, 'click', () => {
         const isActive = item.classList.contains('active');
-        
+
         // Fechar todos os outros
         faqItems.forEach(otherItem => {
           if (otherItem !== item) {
@@ -86,7 +86,7 @@ const toggleMenu = () => {
             if (otherQuestion) otherQuestion.setAttribute('aria-expanded', 'false');
           }
         });
-        
+
         item.classList.toggle('active', !isActive);
         question.setAttribute('aria-expanded', String(!isActive));
       });
@@ -119,20 +119,20 @@ const toggleMenu = () => {
   // Smooth Scroll para Ancoras
   const initSmoothScroll = () => {
     const anchorLinks = $$('a[href^="#"]');
-    
+
     anchorLinks.forEach(link => {
       on(link, 'click', (e) => {
         const href = link.getAttribute('href');
         if (href === '#') return;
-        
+
         const target = $(href);
         if (!target) return;
-        
+
         e.preventDefault();
-        
+
         const headerOffset = 80;
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-        
+
         window.scrollTo({
           top: targetPosition,
           behavior: 'smooth'
@@ -153,10 +153,10 @@ const toggleMenu = () => {
           const target = parseInt(counter.dataset.counter, 10);
           const suffix = counter.dataset.suffix || '';
           const duration = parseInt(counter.dataset.duration, 10) || 2000;
-          
+
           let start = 0;
           const increment = target / (duration / 16);
-          
+
           const updateCounter = () => {
             start += increment;
             if (start < target) {
@@ -166,7 +166,7 @@ const toggleMenu = () => {
               counter.textContent = target + suffix;
             }
           };
-          
+
           updateCounter();
           countObserver.unobserve(counter);
         }
@@ -179,14 +179,14 @@ const toggleMenu = () => {
 // Formularios
 const initForms = () => {
   const forms = $$('form[data-form]');
-  
+
   forms.forEach(form => {
     on(form, 'submit', async (e) => {
       e.preventDefault();
-      
+
       const submitBtn = form.querySelector('[type="submit"]');
       const originalText = submitBtn ? submitBtn.textContent : 'Enviar';
-      
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Enviando...';
@@ -222,13 +222,13 @@ Mensagem: ${mensagem}`;
 // Mascara de Telefone
 const initPhoneMask = () => {
   const phoneInputs = $$('input[data-mask="phone"]');
-  
+
   phoneInputs.forEach(input => {
     on(input, 'input', (e) => {
       let value = e.target.value.replace(/\D/g, '');
-      
+
       if (value.length > 11) value = value.slice(0, 11);
-      
+
       if (value.length > 10) {
         value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
       } else if (value.length > 6) {
@@ -236,7 +236,7 @@ const initPhoneMask = () => {
       } else if (value.length > 2) {
         value = value.replace(/(\d{2})(\d+)/, '($1) $2');
       }
-      
+
       e.target.value = value;
     });
   });
@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounter();
   initForms();
   initPhoneMask();
-  
+
   console.log('%c IsoClean Brasil ', 'background: #102d3a; color: #fff; padding: 8px 16px; font-size: 16px; font-weight: bold; border-radius: 4px;');
   console.log('%c Piso Epoxi Industrial, Isopainel e Salas Limpas ', 'color: #102d3a; font-size: 12px;');
 });
